@@ -1,6 +1,6 @@
 {
     "name": "@9in-io/node",
-    "version": "5.0.1",
+    "version": "5.1.0",
     "description": "Official 9in SDK for Node.js, built on @9in-io/sdk: server-side sign-in, Express/Connect middleware for access tokens and webhooks, adapter v2 handler for node:http, and OTP delivery.",
     "keywords": [
         "9in",
@@ -36,7 +36,7 @@
         "node": ">=20.19"
     },
     "dependencies": {
-        "@9in-io/sdk": "^0.4.0"
+        "@9in-io/sdk": "^0.5.0"
     },
     "peerDependencies": {
         "@aws-sdk/lib-dynamodb": "^3.0.0",

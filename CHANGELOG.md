@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 5.1.0 - 2026-11-29
+
+* `createProtectedResource` and `protectedResourceMetadataUrl` from `@9in-io/sdk` 0.5.0, for MCP
+  servers: the RFC 9728 protected resource metadata, `WWW-Authenticate` challenges that send MCP
+  clients to your tenant, and a check that each token was issued for this server. `authenticate`
+  takes an Express or `node:http` request as it is.
+* Requires `@9in-io/sdk` ^0.5.0.
+
 ## 5.0.1 - 2026-11-23
 
 * ES modules can import everything by name. `import {ManagementClient, createTokenVerifier} from

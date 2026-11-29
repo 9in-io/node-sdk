@@ -2,7 +2,8 @@
  * @9in-io/node: the 9in SDK for Node.js.
  *
  * Everything from `@9in-io/sdk/server` (verifyAccessToken, ManagementClient, adapterHandler,
- * verifyWebhook, verifySignature, signPayload, NineError and the types) is re-exported,
+ * verifyWebhook, verifySignature, signPayload, createProtectedResource for MCP servers,
+ * NineError and the types) is re-exported,
  * plus Node-specific helpers.
  *
  * The values are listed by name, not with `export *`: this package is CommonJS and
@@ -16,9 +17,11 @@ export {
     NineError,
     WebAppAuth,
     adapterHandler,
+    createProtectedResource,
     createTokenVerifier,
     normalizeIssuer,
     processEventOnce,
+    protectedResourceMetadataUrl,
     signPayload,
     verifyAccessToken,
     verifySignature,

@@ -66,6 +66,28 @@ Missing, expired or foreign tokens get `401` with `WWW-Authenticate`. Pass
   - **Several processes:** pass a shared `store` (below), so a revocation reaches them all.
   - **Errors:** introspection failures go to `next(error)` (a 500), not 401.
 
+### MCP servers
+
+`createProtectedResource` does an MCP server's side of 9in authorization: the metadata that
+points MCP clients to your tenant, the `401`/`403` challenges, and a check that the token was
+issued for this server (its URL is the API identifier in 9in). See
+[MCP servers and AI agents](https://9in.io/docs/mcp/).
+
+```ts
+import express from 'express';
+import {createProtectedResource} from '@9in-io/node';
+
+const mcp = createProtectedResource({resource: 'https://mcp.example.com/mcp', issuer: 'https://acme.9in.io', scopes: ['files:read']});
+
+app.get(mcp.metadataPath, (req, res) => res.set('Access-Control-Allow-Origin', '*').json(mcp.metadata()));
+
+app.post('/mcp', express.json(), async (req, res) => {
+    const auth = await mcp.authenticate(req, {scope: 'files:read'});
+    if (!auth.ok) return res.status(auth.status).set('WWW-Authenticate', auth.wwwAuthenticate).json(auth.body);
+    // auth.claims.sub is the user, auth.claims.client_id the MCP client acting for them
+});
+```
+
 ### Several processes: a shared store
 
 By default each process keeps its answers in memory, so a revocation webhook only reaches the
